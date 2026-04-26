@@ -1,204 +1,274 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Front-End Developer Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #333;
-            font-family: 'Roboto', sans-serif;
-            line-height: 1.2;
-            margin: 0;
-            min-height: 100vh;
-            padding: 0;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marwan Ahmed | Flutter Developer</title>
 
-        header {
-            background-color: rgba(0, 0, 0, 0.526);
-            backdrop-filter: blur(10px);
-            color: #fff;
-            padding: 1rem 0;
-            position: fixed;
-            text-align: center;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-        nav {
-            margin-top: 1rem;
-        }
+<style>
+:root {
+    --primary: #2563eb;
+    --secondary: #22d3ee;
+    --dark: #0f172a;
+    --text: #334155;
+}
 
-        nav a {
-            color: #fff;
-            font-weight: 500;
-            margin: 0 1rem;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        nav a:hover {
-            color: #ffd700;
-        }
+/* ✅ Background – Option 1 */
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at top left, #eef2ff, transparent 50%),
+        radial-gradient(circle at bottom right, #e0f2fe, transparent 50%),
+        linear-gradient(180deg, #f8fafc, #eef2ff);
+    background-size: 200% 200%;
+    animation: bgMove 20s ease infinite alternate;
+    color: var(--text);
+    min-height: 100vh;
+}
 
-        .container {
-            margin: 0 auto;
-            max-width: 1200px;
-            padding: 2rem;
-            padding-top: 6rem; /* Account for fixed header */
-        }
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
 
-        section {
-            backdrop-filter: blur(10px);
-            background-color: rgba(255, 255, 255, 0.95);
-            border-radius: 12px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-            margin-bottom: 2rem;
-            padding: 2rem;
-            transition: transform 0.3s ease;
-        }
+/* Header */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #e2e8f0;
+    z-index: 1000;
+}
 
-        section:hover {
-            transform: translateY(-5px);
-        }
+.header-container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
 
-        h1, h2 {
-            color: #333;
-            text-align: center;
-        }
+header h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
 
-        .hero {
-            animation: fadeIn 1s ease-in;
-            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
-            border-radius: 12px;
-            color: #fff;
-            margin-bottom: 2rem;
-            padding: 6rem 2rem;
-            text-align: center;
-        }
+nav a {
+    margin-left: 1.5rem;
+    text-decoration: none;
+    color: #475569;
+    font-weight: 500;
+    position: relative;
+}
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: 0.3s;
+}
 
-        .about {
-            text-align: center;
-        }
+nav a:hover::after {
+    width: 100%;
+}
 
-        .skills, .services {
-            display: grid;
-            gap: 1rem;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        }
+/* Layout */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 7rem 2rem 3rem;
+}
 
-        .skill, .service {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            color: #fff;
-            padding: 1.5rem;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
+section {
+    margin-bottom: 4rem;
+}
 
-        .skill:hover, .service:hover {
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
-            transform: scale(1.05);
-        }
+h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
 
-        footer {
-            backdrop-filter: blur(10px);
-            background-color: rgba(0, 0, 0, 0.8);
-            color: #fff;
-            padding: 1rem;
-            text-align: center;
-        }
+/* Hero */
+.hero {
+    padding: 5rem 2rem;
+    border-radius: 24px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(37,99,235,0.3);
+}
 
-        @media (max-width: 768px) {
-            .hero {
-                padding: 4rem 1rem;
-            }
+.hero h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
 
-            .skills, .services {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+.hero p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    margin-bottom: 2rem;
+}
+
+.hero button {
+    background: white;
+    color: var(--primary);
+    border: none;
+    padding: 0.8rem 2.2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.hero button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* Grid & Cards */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.card {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: #64748b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero h2 {
+        font-size: 2.2rem;
+    }
+
+    nav a {
+        margin-left: 1rem;
+    }
+}
+</style>
 </head>
+
 <body>
-    <header>
+
+<header>
+    <div class="header-container">
         <h1>Marwan Ahmed</h1>
         <nav>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
             <a href="#services">Services</a>
         </nav>
-    </header>
-
-    <section class="hero">
-        <h1>Welcome to My Portfolio</h1>
-        <p>Front-End Developer | Creative Writer | Translator</p>
-    </section>
-
-    <div class="container">
-        <section id="about" class="about">
-            <h2>About Me</h2>
-            <p>Front-End Developer specializing in turning designs into interactive and fast websites, with an academic background in Computer Science. I possess creative content writing skills that give your website an appealing touch, effectively engaging your target audience. I offer professional translation services (Arabic/English) to ensure your message is conveyed accurately and clearly in its technical or literary context. My goal is to merge programming and language to provide integrated digital solutions that support the success of your project with the highest quality.</p>
-        </section>
-
-        <section id="skills" class="skills">
-            <h2>Skills</h2>
-            <div class="skill">
-                <h3>Front-End Development</h3>
-                <p>HTML, CSS, JavaScript, React, etc.</p>
-            </div>
-            <div class="skill">
-                <h3>Content Writing</h3>
-                <p>Creative and engaging content for websites.</p>
-            </div>
-            <div class="skill">
-                <h3>Translation</h3>
-                <p>Arabic/English professional translations.</p>
-            </div>
-            <div class="skill">
-                <h3>Computer Science</h3>
-                <p>Academic background in CS fundamentals.</p>
-            </div>
-        </section>
-
-        <section id="services" class="services">
-            <h2>Services</h2>
-            <div class="service">
-                <h3>Website Development</h3>
-                <p>Building interactive and fast websites from designs.</p>
-            </div>
-            <div class="service">
-                <h3>Content Creation</h3>
-                <p>Writing appealing content to engage audiences.</p>
-            </div>
-            <div class="service">
-                <h3>Translation Services</h3>
-                <p>Accurate translations for technical or literary contexts.</p>
-            </div>
-            <div class="service">
-                <h3>Integrated Solutions</h3>
-                <p>Merging programming and language for project success.</p>
-            </div>
-        </section>
     </div>
+</header>
 
-    <footer>
-        <p>&copy; 2023 Marwan Ahmed. All rights reserved.</p>
-    </footer>
+<main class="container">
+
+<section class="hero">
+    <h2>Flutter Developer</h2>
+    <p>Crafting beautiful, fast and scalable mobile applications</p>
+    <button>View My Work</button>
+</section>
+
+<section id="about">
+    <h2>About Me</h2>
+    <p>
+        I'm a Flutter Developer with a strong Computer Science background.
+        I build clean, smooth and high‑performance cross‑platform mobile applications,
+        focusing on UI quality, animations and solid architecture.
+    </p>
+</section>
+
+<section id="skills">
+    <h2>Skills</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Flutter & Dart</h3>
+            <p>Cross‑platform mobile development.</p>
+        </div>
+        <div class="card">
+            <h3>State Management</h3>
+            <p>Bloc, Provider, Riverpod.</p>
+        </div>
+        <div class="card">
+            <h3>UI & Animations</h3>
+            <p>Modern UI with smooth transitions.</p>
+        </div>
+        <div class="card">
+            <h3>Clean Architecture</h3>
+            <p>Scalable and maintainable code.</p>
+        </div>
+    </div>
+</section>
+
+<section id="services">
+    <h2>Services</h2>
+    <div class="grid">
+        <div class="card">
+            <h3>Mobile App Development</h3>
+            <p>Flutter apps for Android & iOS.</p>
+        </div>
+        <div class="card">
+            <h3>UI Implementation</h3>
+            <p>From Figma to Flutter.</p>
+        </div>
+        <div class="card">
+            <h3>Performance Optimization</h3>
+            <p>Fast and smooth apps.</p>
+        </div>
+        <div class="card">
+            <h3>Maintenance & Support</h3>
+            <p>Bug fixes and feature updates.</p>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    © 2026 Marwan Ahmed — Flutter Developer
+</footer>
+
 </body>
 </html>
